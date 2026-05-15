@@ -1,0 +1,500 @@
+@use "../../../variables.scss";
+
+$tgbb-accent: #57c4e5;
+$tgbb-tg-btn: rgba(58, 106, 165, 0.4);  // Telegram button blue
+$tgbb-tg-hover: rgba(58, 106, 165, 0.55);
+$tgbb-radius: 8px;
+
+// ══════════════════════════════════════
+// ROOT
+// ══════════════════════════════════════
+.tgbb {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+// ── Head ──
+.tgbb__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+.tgbb__title {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.02em;
+}
+
+.tgbb__badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1px 5px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+// ── Type toggle ──
+.tgbb__toggle {
+  display: flex;
+  margin-left: auto;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tgbb__toggle-btn {
+  padding: 2px 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 10px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.12s;
+
+  &:hover {
+    color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  &--active {
+    color: $tgbb-accent;
+    background: rgba($tgbb-accent, 0.08);
+  }
+}
+
+// ══════════════════════════════════════
+// EMPTY STATE — "Add first button"
+// ══════════════════════════════════════
+.tgbb__add-first {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: $tgbb-radius;
+  background: rgba(255, 255, 255, 0.01);
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: rgba($tgbb-accent, 0.04);
+    border-color: rgba($tgbb-accent, 0.2);
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+// ══════════════════════════════════════
+// GRID
+// ══════════════════════════════════════
+.tgbb__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.tgbb__row-wrap {
+  position: relative;
+}
+
+.tgbb__row {
+  display: flex;
+  gap: 3px;
+}
+
+// ══════════════════════════════════════
+// CELL (wrapper around tile + right "+")
+// ══════════════════════════════════════
+.tgbb__cell {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+// ══════════════════════════════════════
+// TILE — the button itself
+// ══════════════════════════════════════
+.tgbb__tile {
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.15s ease;
+
+  // Highlight when its popup is open
+  &--editing .tgbb__face {
+    background: $tgbb-tg-hover;
+    box-shadow: 0 0 0 1px rgba($tgbb-accent, 0.3);
+  }
+}
+
+// ── Collapsed face (looks like Telegram button) ──
+.tgbb__face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 10px;
+  background: $tgbb-tg-btn;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s;
+  position: relative;
+  min-height: 34px;
+
+  &:hover {
+    background: $tgbb-tg-hover;
+  }
+
+  // Reply keyboard style
+  &--reply {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+  }
+
+  // URL button style — subtle accent border to differentiate
+  &--url {
+    background: rgba(58, 106, 165, 0.3);
+    border: 1px solid rgba($tgbb-accent, 0.15);
+
+    &:hover {
+      background: rgba(58, 106, 165, 0.45);
+    }
+  }
+}
+
+// URL icon inside tile face
+.tgbb__face-url-icon {
+  flex-shrink: 0;
+  opacity: 0.5;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tgbb__face-text {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.tgbb__face-x {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.1s, background 0.1s, color 0.1s;
+
+  .tgbb__face:hover & {
+    opacity: 1;
+  }
+
+  &:hover {
+    background: rgba(255, 60, 60, 0.5);
+    color: #fff;
+  }
+}
+
+// ══════════════════════════════════════
+// FLOATING EDIT POPUP (context-menu style)
+// ══════════════════════════════════════
+.tgbb-popup {
+  position: fixed;
+  z-index: 10000;
+  min-width: 220px;
+  max-width: 280px;
+
+  background-color: #050505a9;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.01);
+  backdrop-filter: blur(20px);
+
+  color: #e6e6e6;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  transition: opacity 120ms ease;
+}
+
+.tgbb-popup__section-label {
+  font-size: 11px;
+  color: rgba(189, 196, 203, 0.7);
+  padding: 6px 10px;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+
+.tgbb-popup__field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 8px;
+}
+
+.tgbb-popup__label {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.02em;
+  padding: 0 2px;
+}
+
+.tgbb-popup__bytes {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.2);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+
+  &--err {
+    color: rgba(255, 100, 100, 0.6);
+  }
+}
+
+.tgbb-popup__input {
+  width: 100%;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  color: #e9eef3;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.12s;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: rgba($tgbb-accent, 0.25);
+  }
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.15);
+    font-style: italic;
+  }
+
+  &--mono {
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  &--err {
+    border-color: rgba(255, 80, 80, 0.3) !important;
+    color: rgba(255, 120, 120, 0.8);
+  }
+}
+
+// ── Hint text below input ──
+.tgbb-popup__hint {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.2);
+  padding: 0 2px;
+  line-height: 1.3;
+}
+
+// ── Mode toggle (Callback / URL) ──
+.tgbb-popup__mode-toggle {
+  display: flex;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tgbb-popup__mode-btn {
+  flex: 1;
+  padding: 5px 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.12s;
+  text-align: center;
+
+  &:hover {
+    color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  &--active {
+    color: $tgbb-accent;
+    background: rgba($tgbb-accent, 0.1);
+  }
+
+  & + & {
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+.tgbb-popup__divider {
+  height: 1px;
+  margin: 6px 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 1px;
+}
+
+.tgbb-popup__btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  font-family: inherit;
+  transition: background 120ms ease, color 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &--done {
+    color: $tgbb-accent;
+
+    &:hover {
+      background: rgba($tgbb-accent, 0.08);
+    }
+  }
+
+  &--danger {
+    color: #ff7b7b;
+
+    &:hover {
+      background: rgba(255, 123, 123, 0.06);
+      color: #ffb3b3;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// "+" ADD BUTTONS (edge affordances)
+// ══════════════════════════════════════
+.tgbb__plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.12);
+  font-size: 14px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    color: $tgbb-accent;
+    background: rgba($tgbb-accent, 0.06);
+  }
+}
+
+// Right edge "+"
+.tgbb__plus--right {
+  width: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  opacity: 0;
+  transition: width 0.12s ease, opacity 0.12s ease;
+  padding: 0;
+
+  .tgbb__cell:hover & {
+    width: 20px;
+    opacity: 1;
+  }
+}
+
+// Below row "+"
+.tgbb__plus--below {
+  width: 100%;
+  height: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 12px;
+  transition: height 0.12s ease, opacity 0.12s ease;
+
+  .tgbb__row-wrap:hover & {
+    height: 20px;
+    opacity: 1;
+  }
+}
+
+// ══════════════════════════════════════
+// LOCKED STATE
+// ══════════════════════════════════════
+.tgbb--locked {
+  padding: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tgbb__locked-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.tgbb__locked-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tgbb__locked-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.tgbb__locked-desc {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+
+  strong {
+    color: #c084fc;
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,42 @@
+@use "../../../variables.scss";
+
+.constructor_controller{
+	background-color: white;
+	width: fit-content;
+	height: 50px;
+	position: absolute;
+	bottom: 0px;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	border: 2px solid variables.$danger-color;
+	overflow: hidden;
+	border-radius: 100px;
+	display: flex;
+	gap: 1px;
+	padding: 0px 5px;
+	z-index: 100;
+	background-color: variables.$primary-color;
+}
+
+.controller__button{
+	border: unset;
+	background-color: unset;
+	height: 100%;
+	aspect-ratio: 1/1;
+	background-color: variables.$primary-color;
+	color: variables.$font-second-color;
+	font-size: 20px;
+}
+
+.controller__button:not(:first-child){
+	border-left: 1px solid variables.$danger-color;
+}
+
+.controller__button:not(:last-child){
+	border-right: 1px solid variables.$danger-color;
+	
+}
+
+.controller__button:last-child:not(:first-child){
+	border-left: 1px solid variables.$danger-color;
+}

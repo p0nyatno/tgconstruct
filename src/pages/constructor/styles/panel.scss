@@ -1,0 +1,321 @@
+// FILE: src/pages/constructor/styles/panel.scss
+@use "../../../variables.scss";
+
+// ── Design tokens ──
+$panel-bg: #141518;
+$panel-surface: rgba(255, 255, 255, 0.02);
+$panel-border: rgba(255, 255, 255, 0.06);
+$panel-border-hover: rgba(255, 255, 255, 0.1);
+$panel-radius: 14px;
+$panel-radius-inner: 10px;
+$panel-accent: #57c4e5;
+$panel-font: variables.$font-main-color;
+$panel-font-dim: variables.$font-second-color;
+$panel-shadow:
+  0 2px 4px rgba(0, 0, 0, 0.2),
+  0 8px 24px rgba(0, 0, 0, 0.3);
+$panel-shadow-hover:
+  0 4px 8px rgba(0, 0, 0, 0.25),
+  0 16px 40px rgba(0, 0, 0, 0.4);
+
+// ══════════════════════════════════════
+// PANEL ROOT
+// ══════════════════════════════════════
+.constructor_panel {
+  position: absolute;
+  min-width: 200px;
+  background: $panel-bg;
+  border: 1px solid $panel-border;
+  border-radius: $panel-radius;
+  overflow: visible;
+  z-index: 5;
+  box-shadow: $panel-shadow;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    border-color: $panel-border-hover;
+    box-shadow: $panel-shadow-hover;
+  }
+
+  &.selected {
+    border-color: rgba($panel-accent, 0.5);
+    box-shadow:
+      0 0 0 1px rgba($panel-accent, 0.2),
+      $panel-shadow-hover;
+  }
+}
+
+// ══════════════════════════════════════
+// EXEC PORTS — absolutely at panel edges
+// ══════════════════════════════════════
+.cpanel__exec {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 42px; // match header min-height
+  z-index: 10;
+}
+
+.cpanel__exec--in {
+  left: -6px;
+}
+
+.cpanel__exec--out {
+  right: -6px;
+}
+
+// ══════════════════════════════════════
+// HEADER
+// ══════════════════════════════════════
+.cpanel__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 42px;
+  cursor: grab;
+  user-select: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: $panel-radius $panel-radius 0 0;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.cpanel__header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cpanel__header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: rgba($panel-accent, 0.08);
+  border: 1px solid rgba($panel-accent, 0.1);
+  color: $panel-accent;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.constructor_panel:hover .cpanel__header-icon {
+  background: rgba($panel-accent, 0.12);
+  border-color: rgba($panel-accent, 0.15);
+}
+
+.cpanel__header-title {
+  color: $panel-font;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.1px;
+}
+
+// ══════════════════════════════════════
+// BODY
+// ══════════════════════════════════════
+.cpanel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  color: $panel-font;
+}
+
+// ══════════════════════════════════════
+// EXEC PORTS (shared dot style)
+// ══════════════════════════════════════
+.exec-port {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, transform 0.1s;
+  flex-shrink: 0;
+
+  svg {
+    opacity: 0.7;
+    transition: opacity 0.12s;
+  }
+
+  &:hover {
+    background: rgba($panel-accent, 0.12);
+    svg { opacity: 1; }
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+.exec-port--in {
+  color: $panel-accent;
+}
+
+.exec-port--out {
+  color: $panel-accent;
+}
+
+// ══════════════════════════════════════
+// NODE PORTS (data input/output)
+// ══════════════════════════════════════
+.node-port {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  position: relative;
+  padding: 4px 0;
+  min-height: 28px;
+}
+
+.node-port--input {
+  flex-direction: row;
+  padding-left: 0;
+
+  .node-port__dot {
+    position: absolute;
+    left: -6px;
+    top: 14px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1759d9;
+    border: 2px solid $panel-bg;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.12s, box-shadow 0.12s;
+    flex-shrink: 0;
+
+    &:hover {
+      transform: scale(1.3);
+      box-shadow: 0 0 0 3px rgba(23, 89, 217, 0.2);
+    }
+  }
+
+  .node-port__content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px;
+    color: $panel-font;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+.node-port--output {
+  flex-direction: row;
+  justify-content: flex-end;
+  padding-right: 0;
+
+  .node-port__dot {
+    position: absolute;
+    right: -6px;
+    top: 14px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1759d9;
+    border: 2px solid $panel-bg;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.12s, box-shadow 0.12s;
+    flex-shrink: 0;
+
+    &:hover {
+      transform: scale(1.3);
+      box-shadow: 0 0 0 3px rgba(23, 89, 217, 0.2);
+    }
+  }
+
+  .node-port__content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px;
+    color: $panel-font;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+}
+
+// ══════════════════════════════════════
+// PANEL UTILS
+// ══════════════════════════════════════
+.panel-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.04);
+  margin: 4px 14px;
+}
+
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 14px;
+  color: $panel-font-dim;
+  font-size: 12px;
+}
+
+.panel-item--disabled {
+  opacity: 0.4;
+  pointer-events: auto;
+}
+
+.panel-lock {
+  margin-left: 6px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+// ── Range slider ──
+input[type="range"] {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: $panel-accent;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  margin-top: -5px;
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: $panel-accent;
+  border: none;
+  cursor: pointer;
+}

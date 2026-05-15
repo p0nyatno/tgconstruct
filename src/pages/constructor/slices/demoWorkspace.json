@@ -1,0 +1,118 @@
+{
+  "panels": {
+    "byId": {
+      "c605a650-a390-4dba-8303-e7889e014e58": {
+        "id": "c605a650-a390-4dba-8303-e7889e014e58",
+        "type": "tg_send_message",
+        "title": "Отправить сообщение",
+        "x": 669.7395625541589,
+        "y": -60.305899104573484,
+        "w": 222,
+        "h": 438,
+        "data": {
+          "text": "Привет, это демонстрация конструктора в $tgconstruct `test`",
+          "chat_id": "$user_id",
+          "parse_mode": {
+            "value": "HTML",
+            "label": "HTML"
+          },
+          "buttons": [
+            [
+              {
+                "text": "Кнопка",
+                "callback_data": "btn_1"
+              }
+            ]
+          ]
+        }
+      },
+      "05efb903-a60e-4056-bd91-5feef85049d2": {
+        "id": "05efb903-a60e-4056-bd91-5feef85049d2",
+        "type": "tg_user_output",
+        "title": "Сообщение пользователя",
+        "x": 307.0121766500964,
+        "y": 167.41500603704887,
+        "w": 227,
+        "h": 187,
+        "data": {}
+      },
+      "b55d9aa1-7f4d-4d44-b8d6-ce0d0213c59e": {
+        "id": "b55d9aa1-7f4d-4d44-b8d6-ce0d0213c59e",
+        "type": "tg_delete_message",
+        "title": "Удалить сообщение",
+        "x": 1034.4263615685238,
+        "y": 308.8283930351767,
+        "w": 222,
+        "h": 198,
+        "data": {}
+      },
+      "6565eaba-d43c-4e41-a7b3-12a5f4c4e8bd": {
+        "id": "6565eaba-d43c-4e41-a7b3-12a5f4c4e8bd",
+        "type": "set_variable",
+        "title": "Установить переменную",
+        "x": 1359.982360413135,
+        "y": -20.797055794991856,
+        "w": 222,
+        "h": 261,
+        "data": {}
+      }
+    },
+    "allIds": [
+      "c605a650-a390-4dba-8303-e7889e014e58",
+      "05efb903-a60e-4056-bd91-5feef85049d2",
+      "b55d9aa1-7f4d-4d44-b8d6-ce0d0213c59e",
+      "6565eaba-d43c-4e41-a7b3-12a5f4c4e8bd"
+    ],
+    "connections": [
+      {
+        "type": "exec",
+        "from": {
+          "panelId": "05efb903-a60e-4056-bd91-5feef85049d2",
+          "portId": "exec-out"
+        },
+        "to": {
+          "panelId": "c605a650-a390-4dba-8303-e7889e014e58",
+          "portId": "exec-in"
+        }
+      },
+      {
+        "type": "exec",
+        "from": {
+          "panelId": "c605a650-a390-4dba-8303-e7889e014e58",
+          "portId": "exec-out"
+        },
+        "to": {
+          "panelId": "b55d9aa1-7f4d-4d44-b8d6-ce0d0213c59e",
+          "portId": "exec-in"
+        }
+      },
+      {
+        "type": "exec",
+        "from": {
+          "panelId": "b55d9aa1-7f4d-4d44-b8d6-ce0d0213c59e",
+          "portId": "exec-out"
+        },
+        "to": {
+          "panelId": "6565eaba-d43c-4e41-a7b3-12a5f4c4e8bd",
+          "portId": "exec-in"
+        }
+      },
+      {
+        "type": null,
+        "from": {
+          "panelId": "05efb903-a60e-4056-bd91-5feef85049d2",
+          "portId": "text"
+        },
+        "to": {
+          "panelId": "6565eaba-d43c-4e41-a7b3-12a5f4c4e8bd",
+          "portId": "value"
+        }
+      }
+    ]
+  },
+  "camera": {
+    "x": 89.93396837944078,
+    "y": 147.29543863799915,
+    "scale": 0.9829338151828594
+  }
+}

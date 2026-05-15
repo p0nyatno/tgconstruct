@@ -1,0 +1,121 @@
+// FILE: src/pages/constructor/styles/panelSelectField.scss
+@use "../../../variables.scss";
+
+$psel-bg: variables.$primary-color;
+$psel-border: rgba(255, 255, 255, 0.06);
+$psel-radius: 8px;
+$psel-accent: #57c4e5;
+
+.panel-select {
+  position: relative;
+  width: 100%;
+}
+
+.panel-select__label {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  padding: 0 2px 4px;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.panel-select__control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  background: $psel-bg;
+  border: 1px solid $psel-border;
+  border-radius: $psel-radius;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s, background 0.15s;
+  min-height: 32px;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  &--open {
+    border-color: rgba($psel-accent, 0.25);
+    background: rgba(255, 255, 255, 0.02);
+  }
+}
+
+.panel-select__value {
+  font-size: 13px;
+  color: variables.$font-main-color;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &--placeholder {
+    color: rgba(255, 255, 255, 0.2);
+    font-style: italic;
+  }
+}
+
+.panel-select__chevron {
+  color: rgba(255, 255, 255, 0.3);
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+
+  &--open {
+    transform: rotate(180deg);
+  }
+}
+
+.panel-select__dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: darken($psel-bg, 2%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $psel-radius;
+  padding: 3px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  animation: psel-in 0.12s ease;
+  overflow: hidden;
+}
+
+@keyframes psel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: background 0.1s, color 0.1s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: variables.$font-main-color;
+  }
+
+  &--active {
+    color: $psel-accent;
+    font-weight: 500;
+
+    svg {
+      color: $psel-accent;
+    }
+  }
+}

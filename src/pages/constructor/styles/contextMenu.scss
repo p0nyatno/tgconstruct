@@ -1,0 +1,231 @@
+.context-menu.notion.minimal {
+  position: fixed;
+  z-index: 10000;
+  min-width: 220px;
+  max-width: 320px;
+
+  /* solid black background + subtle border */
+  background-color: #050505a9;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,255,255,0.01);
+  backdrop-filter: blur(20px);
+
+  color: #e6e6e6;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+
+  /* убрал трансформационные переходы, чтобы не было видимого «прыжка» */
+  transition: none;
+  outline: none;
+}
+
+/* секционная подпись (маленький текст над группой опций) */
+.cm-section-label {
+  font-size: 11px;
+  color: rgba(189, 196, 203, 0.7);
+  padding: 6px 10px;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+  user-select: none;
+}
+
+/* divider */
+.cm-divider {
+  height: 1px;
+  margin: 8px 4px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 1px;
+}
+
+/* кнопки */
+.cm-btn {
+  all: unset;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  color: #e9eef3;
+  transition: background 120ms ease, color 120ms ease, transform 60ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* иконка слева */
+.cm-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #bfc8d3;
+  flex: 0 0 18px;
+}
+
+/* подпись кнопки */
+.cm-label {
+  flex: 1 1 auto;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* hover / focus (легкое подсвечивание) */
+.cm-btn:hover,
+.cm-btn:focus {
+  background: rgba(255,255,255,0.03);
+  color: #ffffff;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* видимый фокус клавиатурой */
+.cm-btn:focus {
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.02);
+}
+
+/* danger */
+.cm-btn.danger,
+.cm-btn.danger .cm-icon {
+  color: #ff7b7b;
+}
+.cm-btn.danger:hover {
+  background: rgba(255, 123, 123, 0.06);
+  color: #ffb3b3;
+}
+
+/* адаптация для маленьких экранов */
+@media (max-width: 420px) {
+  .context-menu.notion.minimal {
+    min-width: 180px;
+    right: 8px;
+    left: auto !important;
+  }
+}
+
+/* Autocomplete: same visual style as .context-menu.notion.minimal but scoped to .panel-autocomplete */
+.panel-autocomplete {
+  position: fixed;
+  z-index: 10000;
+  min-width: 220px;
+  max-width: 320px;
+
+  background-color: #050505a9;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,255,255,0.01);
+  backdrop-filter: blur(20px);
+
+  color: #e6e6e6;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+
+  transition: none;
+  outline: none;
+}
+
+/* секционная подпись (маленький текст над группой опций) */
+.panel-autocomplete .cm-section-label {
+  font-size: 11px;
+  color: rgba(189, 196, 203, 0.7);
+  padding: 6px 10px;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+  user-select: none;
+}
+
+/* divider */
+.panel-autocomplete .cm-divider {
+  height: 1px;
+  margin: 8px 4px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 1px;
+}
+
+/* кнопки */
+.panel-autocomplete .cm-btn {
+  all: unset;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  color: #e9eef3;
+  transition: background 120ms ease, color 120ms ease, transform 60ms ease;
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* selected (keyboard) */
+.panel-autocomplete .cm-btn.selected,
+.panel-autocomplete .cm-btn:focus,
+.panel-autocomplete .cm-btn:hover {
+  background: rgba(255,255,255,0.03);
+  color: #ffffff;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* visible keyboard focus */
+.panel-autocomplete .cm-btn:focus {
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.02);
+}
+
+/* danger */
+.panel-autocomplete .cm-btn.danger,
+.panel-autocomplete .cm-btn.danger .cm-icon {
+  color: #ff7b7b;
+}
+.panel-autocomplete .cm-btn.danger:hover {
+  background: rgba(255, 123, 123, 0.06);
+  color: #ffb3b3;
+}
+
+/* иконка слева */
+.panel-autocomplete .cm-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #bfc8d3;
+  flex: 0 0 18px;
+}
+
+/* подпись кнопки */
+.panel-autocomplete .cm-label {
+  flex: 1 1 auto;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* make the menu scrollable when too tall */
+.panel-autocomplete .cm-items {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* small responsive tweak */
+@media (max-width: 420px) {
+  .panel-autocomplete {
+    min-width: 180px;
+    right: 8px;
+    left: auto !important;
+  }
+}

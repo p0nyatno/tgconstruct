@@ -1,0 +1,561 @@
+// FILE: src/pages/constructor/styles/panelField.scss
+@use "../../../variables.scss";
+
+// ── Tokens ──
+$pf-bg: variables.$primary-color;
+$pf-border: rgba(255, 255, 255, 0.06);
+$pf-border-focus: rgba(variables.$action-color, 0.3);
+$pf-radius: 8px;
+$pf-font-size: 13px;
+$pf-line-height: 1.5;
+$pf-padding-x: 10px;
+$pf-padding-y: 7px;
+$pf-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo,
+  Monaco, "Courier New", monospace;
+
+// ══════════════════════════════════════
+// WRAPPER
+// ══════════════════════════════════════
+.panel-field-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+// ── Label ──
+.panel-field-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  padding: 0 2px 4px;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+// ══════════════════════════════════════
+// EDITOR CONTAINER
+// ══════════════════════════════════════
+.panel-field-editor {
+  position: relative;
+  width: 100%;
+  border-radius: $pf-radius;
+  background: $pf-bg;
+  border: 1px solid $pf-border;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:focus-within {
+    border-color: $pf-border-focus;
+    box-shadow: 0 0 0 2px rgba(variables.$action-color, 0.06);
+  }
+
+  &--has-stats {
+    .panel-field-input,
+    .panel-field-hl {
+      padding-bottom: $pf-padding-y + 18px;
+    }
+  }
+}
+
+// ── Shared typography for textarea + highlight layers ──
+%editor-text {
+  width: 100%;
+  padding: $pf-padding-y $pf-padding-x;
+  font-family: $pf-mono;
+  font-size: $pf-font-size;
+  line-height: $pf-line-height;
+  letter-spacing: 0.01em;
+  tab-size: 2;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.06) transparent;
+}
+
+// ── Highlight layers ──
+.panel-field-hl {
+  @extend %editor-text;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border: none;
+  background: transparent;
+
+  span {
+    font: inherit;
+    letter-spacing: inherit;
+    word-spacing: inherit;
+    line-height: inherit;
+  }
+
+  .pf-placeholder {
+    color: rgba(255, 255, 255, 0.2);
+    font-style: italic;
+  }
+}
+
+// Layer 1: backgrounds
+.panel-field-hl--bg {
+  z-index: 1;
+  color: transparent;
+
+  span {
+    color: transparent;
+  }
+
+  .token-var {
+    background-color: rgba(variables.$action-color, 0.85);
+    border-radius: 3px;
+  }
+  .token-code {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+  }
+  .token-hidden {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+  }
+}
+
+// Layer 2: text colors
+.panel-field-hl--color {
+  z-index: 2;
+  color: variables.$font-main-color;
+
+  .token-var {
+    color: variables.$primary-color;
+  }
+  .token-bold {
+    color: #fff;
+    text-shadow: 0 0 0.5px currentColor;
+  }
+  .token-italic {
+    color: #c4b5fd;
+  }
+  .token-underline {
+    color: variables.$font-main-color;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .token-strike {
+    color: variables.$font-second-color;
+    text-decoration: line-through;
+  }
+  .token-code {
+    color: #e0ab6e;
+  }
+  .token-hidden {
+    color: rgba(255, 255, 255, 0.18);
+  }
+  .token-link {
+    color: variables.$warning-color;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+// ══════════════════════════════════════
+// TEXTAREA (auto-expanding)
+// ══════════════════════════════════════
+.panel-field-input {
+  @extend %editor-text;
+  position: relative;
+  z-index: 3;
+  display: block;
+  color: variables.$font-main-color;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none; // auto-expand handles height
+  caret-color: variables.$action-color;
+  min-height: 32px;
+  max-height: 280px;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
+  &--overlay {
+    color: transparent;
+
+    &::selection {
+      background: rgba(variables.$action-color, 0.25);
+      color: transparent;
+    }
+    &::-moz-selection {
+      background: rgba(variables.$action-color, 0.25);
+      color: transparent;
+    }
+  }
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+    font-style: italic;
+  }
+}
+
+// ══════════════════════════════════════
+// TOOLBAR (legacy — absolute inside editor)
+// Kept for backwards compatibility; no longer used in JSX
+// ══════════════════════════════════════
+.panel-field-toolbar {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 7px;
+  background: rgba($pf-bg, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+
+  .panel-field-editor:hover &,
+  .panel-field-editor:focus-within & {
+    opacity: 1;
+  }
+}
+
+// ══════════════════════════════════════
+// TOOLBAR BELOW (new — static below editor)
+// ══════════════════════════════════════
+.panel-field-toolbar-below {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 2px 0;
+  border-radius: 0 0 7px 7px;
+
+  .panel-field-toolbar-btn {
+    // inherits shared .panel-field-toolbar-btn below
+  }
+
+  .panel-field-toolbar-spinner {
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    border-top-color: variables.$action-color;
+    border-radius: 50%;
+    animation: pf-spin 0.6s linear infinite;
+    margin-left: 2px;
+  }
+}
+
+// ── Shared button style (used by both toolbar variants) ──
+.panel-field-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.85);
+  }
+  &:active:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
+.panel-field-toolbar-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-top-color: variables.$action-color;
+  border-radius: 50%;
+  animation: pf-spin 0.6s linear infinite;
+  margin-left: 2px;
+}
+
+@keyframes pf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ══════════════════════════════════════
+// STATS
+// ══════════════════════════════════════
+.panel-field-stats {
+  position: absolute;
+  left: 8px;
+  bottom: 4px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.2);
+  user-select: none;
+  pointer-events: none;
+  border-radius: 3px;
+  background: rgba($pf-bg, 0.7);
+
+  &__sep {
+    opacity: 0.35;
+  }
+  &__vars {
+    color: rgba(variables.$action-color, 0.5);
+    font-weight: 600;
+  }
+}
+
+// ══════════════════════════════════════
+// FILES
+// ══════════════════════════════════════
+.panel-field-files-wrapper {
+  margin-top: 4px;
+}
+
+.panel-field-section-toggle {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 5px;
+  transition: background 0.1s;
+  width: 100%;
+  box-sizing: border-box;
+  &:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+}
+
+.panel-field-section-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: rgba(255, 255, 255, 0.25);
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+  &.open {
+    transform: rotate(90deg);
+  }
+}
+
+.panel-field-section-label {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.panel-field-section-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.panel-field-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px;
+  margin-top: 3px;
+  background: rgba(variables.$inactive-color, 0.3);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  animation: pf-files-in 0.15s ease;
+}
+
+@keyframes pf-files-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  transition: background 0.1s;
+  &:hover {
+    background: rgba(255, 255, 255, 0.02);
+    .file-actions {
+      opacity: 1;
+    }
+  }
+}
+
+.file-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.file-thumb {
+  width: 32px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  flex: 0 0 32px;
+}
+
+.file-icon {
+  width: 32px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.25);
+  flex: 0 0 32px;
+}
+
+.file-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.file-name {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+  transition: color 0.1s;
+  &:hover {
+    color: variables.$warning-color;
+  }
+}
+
+.file-sub {
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 10px;
+}
+
+.file-actions {
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.file-action {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s, color 0.1s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.8);
+  }
+  &.danger {
+    color: rgba(255, 100, 100, 0.5);
+    &:hover {
+      background: rgba(255, 80, 80, 0.1);
+      color: #ffb3b3;
+    }
+  }
+}
+
+// ══════════════════════════════════════
+// AUTOCOMPLETE
+// ══════════════════════════════════════
+.panel-autocomplete.notion-pop {
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition: none;
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.panel-autocomplete.notion-pop.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.1s ease, transform 0.1s ease;  // ← плавно только при открытии
+  pointer-events: auto;
+}
+
+.cm-items {
+  overflow-y: auto;
+  max-height: inherit;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+.cm-btn.selected {
+  background: rgba(255, 255, 255, 0.05);
+}
+.cm-icon {
+  font-weight: 700;
+  opacity: 0.9;
+  margin-right: 6px;
+  color: variables.$action-color;
+}
+.cm-label {
+  font-family: $pf-mono;
+  font-size: 12px;
+}
